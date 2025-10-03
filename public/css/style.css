@@ -1,0 +1,384 @@
+/* Variables de colores para una paleta neutra y moderna */
+:root {
+    --color-primary: #386641;
+    --color-text-dark: #2c2c2c;
+    --color-text-light: #6a6a6a;
+    --color-bg: #f5f5f5;
+    --color-card-bg: #ffffff;
+    --color-border: #e0e0e0;
+}
+
+/* Estilos globales y tipografía */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: var(--color-text-dark);
+    font-weight: 600;
+}
+
+h1 { font-size: 3.5em; }
+h2 { font-size: 2.5em; }
+h3 { font-size: 1.5em; }
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-text-light);
+}
+
+/* Encabezado y Navegación */
+header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 18px 0;
+}
+
+.nav-menu li a {
+    padding: 10px 20px;
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+
+.nav-menu li a:hover {
+    color: var(--color-primary);
+    background-color: transparent;
+}
+
+/* Sección de Bienvenida (Hero) */
+.hero {
+    min-height: 50vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('https://images.unsplash.com/photo-1543466835-09886751c3a6?q=80&w=1470&auto=format&fit=crop') no-repeat center center/cover;
+    background-size: cover;
+    padding: 20px;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 4em;
+    color: white;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+    font-weight: 700;
+}
+
+.background-music {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+#music-toggle-btn {
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    color: var(--color-text-dark);
+    font-size: 1.5em;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Secciones y contenido */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Botón de agregar mascota */
+.add-pet-btn {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 0.9em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.add-pet-btn:hover {
+    background-color: #2b4f32;
+}
+
+/* Tarjetas de Mascotas (CORREGIDAS) */
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pet-card {
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+    position: relative;
+}
+
+.pet-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.pet-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 8px 8px 0 0;
+}
+
+.card-content {
+    padding: 15px;
+    color: var(--color-text-dark);
+}
+
+.card-content h3 {
+    text-align: left;
+    margin: 0 0 5px;
+    font-size: 1.5em;
+    color: var(--color-text-dark);
+}
+
+.card-content .pet-type {
+    font-weight: 600;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    font-size: 0.8em;
+}
+
+.card-content .date-added {
+    font-size: 0.8em;
+    color: var(--color-text-light);
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+.card-content strong {
+    color: var(--color-text-dark);
+}
+
+.pet-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 15px 15px 15px;
+}
+
+/* Botones dentro de las tarjetas */
+.favorite-btn, .adopt-btn {
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    background: none;
+    padding: 0;
+}
+
+.favorite-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--color-text-light);
+    transition: all 0.2s ease;
+}
+
+.favorite-btn.added svg {
+    fill: var(--color-primary);
+    stroke: var(--color-primary);
+}
+
+.favorite-btn:hover svg {
+    stroke: var(--color-primary);
+}
+
+/* Formularios y Comentarios */
+form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    background: var(--color-card-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 5px rgba(56, 102, 65, 0.2);
+}
+
+button[type="submit"] {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #2b4f32;
+}
+
+.comments-section .comment {
+    background: var(--color-card-bg);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    margin-top: 20px;
+    text-align: left;
+}
+
+.comments-section h4 {
+    margin: 0 0 5px;
+    color: var(--color-primary);
+    font-size: 1.2em;
+}
+
+.comments-section small {
+    color: var(--color-text-light);
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8em;
+}
+
+/* Estilos para el Modal (popup) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 10% auto;
+    padding: 25px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    animation-name: animatetop;
+    animation-duration: 0.4s;
+}
+
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}
+
+.close-btn {
+    color: var(--color-text-dark);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: var(--color-primary);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modal-pet-info {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#modal-pet-info img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+#modal-pet-info h3 {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+/* Estilos para la sección de adopciones completadas */
+.adoptions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.adoption-card {
+    background-color: var(--color-card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: left;
+}
